@@ -1,39 +1,11 @@
 # HappyApp
 
-**Explainable mood inference from physiological data**
+HappyApp turns Garmin exports into a daily mood estimate and shows which signals shaped it. Upload sleep, heart-rate variability, stress, and activity data, then compare the estimates with your own mood check-ins.
 
-Now live at: https://swacziarg.github.io/HappyApp/#/login
+[Open HappyApp](https://swacziarg.github.io/HappyApp/#/login)
 
-HappyApp is a secure, multi-user web app that converts raw Garmin health data into personalized, explainable daily mood predictions.
+## How it works
 
----
+The FastAPI backend normalizes Garmin ZIP or JSON exports and compares daily readings with each user's baseline. A rule-based model estimates mood on a 1–5 scale. The React dashboard shows the inputs behind the estimate and how it changes over time.
 
-## What it does
-
-- Users upload Garmin exports (ZIP / JSON)
-- Backend ingests and normalizes physiological data
-- Personalized baselines are computed per user
-- Daily features are inferred into a mood score (1–5)
-- Users can add manual mood check-ins
-- A React UI displays today’s mood and historical trends
-
----
-
-## High-level flow
-
-Garmin Export
-→ Ingestion
-→ Daily Features (personal baselines)
-→ Mood Inference (rule-based)
-→ Predictions API
-→ React UI
-
----
-
-## Tech stack
-
-**Backend:** FastAPI, Supabase (Postgres + RLS)  
-**Frontend:** React  
-**Auth:** Supabase Auth (JWT)  
-**Deployment:** Render + GitHub  
-**Data:** Garmin exports (sleep, HRV, stress, activity, body battery)
+The app uses Supabase for authentication and Postgres storage, with row-level security. The frontend is hosted on GitHub Pages and the API on Render.
